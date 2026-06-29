@@ -1,0 +1,37 @@
+[project]
+name = "tennis-cv-talk"
+version = "1.0.0"
+description = "Live Streamlit demo for a CNN + YOLO talk, built on the TennisAnalytics repo"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Base deps: slides + Lab UI + offline/cached path. These alone run the whole
+# app (theory decks always work; Lab serves cached/placeholder results).
+dependencies = [
+    "streamlit>=1.40",
+    "opencv-python-headless>=4.10",
+    "numpy>=1.24",
+    "pillow>=10",
+    "pandas>=2.0",
+    "requests>=2.31",
+    "kagglehub>=0.3",
+]
+
+[project.optional-dependencies]
+# Plan A — local inference on this machine (heavy; CUDA build matches the repo).
+local = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "ultralytics>=8.3",
+    "albumentations>=1.4",
+]
+# Plan B option 2 — run the remote GPU endpoint (remote/server.py).
+remote = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[tool.uv]
+# The local extra needs the repo's CUDA wheels; install with the project's
+# requirements.txt if you want the exact +cu118 pins.
+package = false

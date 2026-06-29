@@ -1,0 +1,12 @@
+# App virtualenv (created with uv)
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Generated at runtime / before the talk — not source
+assets/cache/
+*.annotated.png
+
+# Note: assets/sample_images/ IS committed — it's the offline demo bundle.
